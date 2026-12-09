@@ -1,4 +1,6 @@
 ## Append samples of your project ##
 resources:
 - knowledge_v1alpha1_knowledgebase.yaml
+- knowledge_v1alpha1_knowledgeclasspolicy.yaml
+- knowledge_v1alpha1_knowledgegrant.yaml
 # +kubebuilder:scaffold:manifestskustomizesamples

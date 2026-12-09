@@ -3,6 +3,8 @@
 # It should be run by config/default
 resources:
 - bases/knowledge.kaos.io_knowledgebases.yaml
+- bases/knowledge.kaos.io_knowledgeclasspolicies.yaml
+- bases/knowledge.kaos.io_knowledgegrants.yaml
 # +kubebuilder:scaffold:crdkustomizeresource
 
 patches:
