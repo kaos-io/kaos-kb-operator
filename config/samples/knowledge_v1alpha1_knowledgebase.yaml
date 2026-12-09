@@ -1,0 +1,17 @@
+apiVersion: knowledge.kaos.io/v1alpha1
+kind: KnowledgeBase
+metadata:
+  labels:
+    app.kubernetes.io/name: kaos-kb-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: knowledgebase-sample
+spec:
+  organisation: novelcore
+  mode: isolated          # a structural space per tenant (D-05) — never a shared, label-filtered store
+  tenants:
+    - name: partner-a
+    - name: coordinator
+  identity:
+    issuer: https://access.dev.kaos-labs.org
+    orgRoleClaim: "kubeorg:{organisation}:{role}"
+    tenantRoleClaim: "kubeorg:{organisation}:kubeproject:{tenant}:{role}"
