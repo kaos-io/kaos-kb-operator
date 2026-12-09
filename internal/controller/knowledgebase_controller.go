@@ -19,7 +19,7 @@ package controller
 import (
 	"context"
 	"fmt"
-	"sort"
+	"slices"
 
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -42,6 +42,9 @@ const (
 	// labels let us find the namespaces this KnowledgeBase owns.
 	labelKB  = "knowledge.kaos.io/knowledgebase"
 	labelOrg = "knowledge.kaos.io/organisation"
+
+	// phaseReady is the healthy terminal phase (also the Ready condition type).
+	phaseReady = "Ready"
 )
 
 // KnowledgeBaseReconciler reconciles a KnowledgeBase object
@@ -106,17 +109,17 @@ func (r *KnowledgeBaseReconciler) Reconcile(ctx context.Context, req ctrl.Reques
 		}
 		provisioned = append(provisioned, name)
 	}
-	sort.Strings(provisioned)
+	slices.Sort(provisioned)
 
 	// 5. REPORT status (this write triggers one more reconcile — hence idempotency above).
 	apimeta.SetStatusCondition(&kb.Status.Conditions, metav1.Condition{
-		Type:    "Ready",
+		Type:    phaseReady,
 		Status:  metav1.ConditionTrue,
 		Reason:  "TenantSpacesProvisioned",
 		Message: fmt.Sprintf("%d tenant space(s) provisioned", len(provisioned)),
 	})
-	if kb.Status.Phase != "Ready" || !equalStrings(kb.Status.TenantNamespaces, provisioned) {
-		kb.Status.Phase = "Ready"
+	if kb.Status.Phase != phaseReady || !equalStrings(kb.Status.TenantNamespaces, provisioned) {
+		kb.Status.Phase = phaseReady
 		kb.Status.TenantNamespaces = provisioned
 		if err := r.Status().Update(ctx, &kb); err != nil {
 			return ctrl.Result{}, err
