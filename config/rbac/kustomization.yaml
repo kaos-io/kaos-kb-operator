@@ -22,6 +22,12 @@ resources:
 # default, aiding admins in cluster management. Those roles are
 # not used by the kaos-kb-operator itself. You can comment the following lines
 # if you do not want those helpers be installed with your Project.
+- knowledgegrant_admin_role.yaml
+- knowledgegrant_editor_role.yaml
+- knowledgegrant_viewer_role.yaml
+- knowledgeclasspolicy_admin_role.yaml
+- knowledgeclasspolicy_editor_role.yaml
+- knowledgeclasspolicy_viewer_role.yaml
 - knowledgebase_admin_role.yaml
 - knowledgebase_editor_role.yaml
 - knowledgebase_viewer_role.yaml

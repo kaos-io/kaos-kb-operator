@@ -1,0 +1,13 @@
+apiVersion: knowledge.kaos.io/v1alpha1
+kind: KnowledgeGrant
+metadata:
+  labels:
+    app.kubernetes.io/name: kaos-kb-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: knowledgegrant-sample
+spec:
+  consumer: coordinator          # the tenant receiving the slice (same org only, v1)
+  slice:                         # bounded share — only these classes/domains, nothing else
+    classes: [governance]
+    domains: [eu-reporting]
+  expires: "2026-01-31T23:59:59Z"  # auto-inert past expiry; delete to revoke immediately

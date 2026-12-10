@@ -22,4 +22,20 @@ resources:
   kind: KnowledgeBase
   path: github.com/kaos-io/kaos-kb-operator/api/v1alpha1
   version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  domain: kaos.io
+  group: knowledge
+  kind: KnowledgeClassPolicy
+  path: github.com/kaos-io/kaos-kb-operator/api/v1alpha1
+  version: v1alpha1
+- api:
+    crdVersion: v1
+    namespaced: true
+  domain: kaos.io
+  group: knowledge
+  kind: KnowledgeGrant
+  path: github.com/kaos-io/kaos-kb-operator/api/v1alpha1
+  version: v1alpha1
 version: "3"

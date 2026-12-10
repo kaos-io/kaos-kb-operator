@@ -8,18 +8,41 @@ metadata:
 {{- if .Values.rbac.namespaced }}
   namespace: {{ .Release.Namespace }}
 {{- end }}
-  labels:
-    app.kubernetes.io/managed-by: {{ .Release.Service }}
-    app.kubernetes.io/name: {{ include "kaos-kb-operator.name" . }}
-    helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
-    app.kubernetes.io/instance: {{ .Release.Name }}
   name: {{ include "kaos-kb-operator.resourceName" (dict "suffix" "manager-role" "context" $) }}
 rules:
 - apiGroups:
   - ""
   resources:
-  - pods
+  - namespaces
   verbs:
+  - create
+  - delete
   - get
   - list
   - watch
+- apiGroups:
+  - knowledge.kaos.io
+  resources:
+  - knowledgebases
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - knowledge.kaos.io
+  resources:
+  - knowledgebases/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - knowledge.kaos.io
+  resources:
+  - knowledgebases/status
+  verbs:
+  - get
+  - patch
+  - update

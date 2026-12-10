@@ -1,0 +1,13 @@
+apiVersion: knowledge.kaos.io/v1alpha1
+kind: KnowledgeClassPolicy
+metadata:
+  labels:
+    app.kubernetes.io/name: kaos-kb-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: knowledgeclasspolicy-sample
+spec:
+  classes: [technical, operational, commercial, governance]
+  roles:
+    admin: [technical, operational, commercial, governance]   # sees everything
+    dev: [technical, operational]                             # never sees commercial (cost) — matrix ruling 3
+    viewer: [technical]
